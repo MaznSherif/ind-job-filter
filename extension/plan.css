@@ -1,0 +1,156 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fff, #1b2833);
+  --ink: light-dark(#183046, #eff5f7);
+  --sub: light-dark(#53687a, #b4c4d2);
+  --line: light-dark(#d7e0e8, #354553);
+  --brand: light-dark(#006f67, #81d9ca);
+  background: light-dark(#f3f6f8, #111b23);
+  color: var(--ink);
+  font:
+    15px/1.52 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 30px auto 60px;
+  max-width: 710px;
+  padding: 0 22px;
+}
+header,
+.row,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header {
+  font-size: 17px;
+  margin-bottom: 32px;
+}
+header span {
+  margin-left: auto;
+  color: var(--sub);
+  font-size: 14px;
+}
+.row {
+  justify-content: space-between;
+}
+#accounts {
+  display: block;
+  margin: 0 0 14px;
+}
+.hint {
+  margin: 14px 0 0;
+  font-size: 13px;
+}
+h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.13;
+  letter-spacing: -1px;
+}
+h2 {
+  font-size: 17px;
+  margin: 0;
+}
+p,
+footer,
+#count {
+  color: var(--sub);
+  margin: 10px 0 16px;
+}
+section {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 20px 22px;
+  margin-top: 16px;
+}
+#status,
+.tag {
+  font-weight: 600;
+  color: var(--brand);
+  font-size: 13px;
+  background: light-dark(#e3f5ef, #163e39);
+  border-radius: 6px;
+  padding: 4px 9px;
+}
+button,
+select {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: 600 14px/1.4 system-ui;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+button {
+  color: white;
+  background: #00786c;
+}
+button:hover {
+  filter: brightness(0.92);
+}
+button:disabled {
+  opacity: 0.6;
+}
+button.secondary,
+select {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+input {
+  accent-color: var(--brand);
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+label {
+  font-weight: 600;
+  font-size: 14px;
+}
+a {
+  color: var(--brand);
+  font-weight: 600;
+}
+a,
+footer,
+#count {
+  font-size: 13px;
+}
+footer {
+  text-align: center;
+  margin-top: 20px;
+}
+.options {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 20px;
+  margin: 18px 0;
+}
+select {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  min-width: 0;
+}
+#notice.error {
+  color: light-dark(#a43f0a, #ffc589);
+}
+@media (max-width: 520px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+  section {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IND Job Filter</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img width="36" height="36" src="icons/48.png" alt="" />
+      <div>
+        <h1>IND Job Filter</h1>
+        <span>Netherlands · Work register</span>
+      </div>
+      <label class="switch"
+        ><input aria-label="Show IND badges" type="checkbox" id="enabled" checked /><i></i
+      ></label>
+    </header>
+    <main>
+      <div class="info" id="status" aria-live="polite">Looking for job listings…</div>
+      <div class="line">
+        <h2>Show on LinkedIn</h2>
+        <button id="reset">Show all</button>
+      </div>
+      <fieldset id="filters" aria-label="Visible job categories">
+        <label
+          ><input type="checkbox" value="listed" checked /><em class="listed">✓</em
+          ><span>Employer name or KVK match</span><b id="listed">–</b></label
+        >
+        <label
+          ><input type="checkbox" value="related" checked /><em class="related">↳</em
+          ><span>Related company listed</span><b id="related">–</b></label
+        >
+        <label
+          ><input type="checkbox" value="possible" checked /><em class="possible">?</em
+          ><span>Possible or unclear</span><b id="possible">–</b></label
+        >
+        <label
+          ><input type="checkbox" value="none" checked /><em class="none">–</em
+          ><span>No match found</span><b id="none">–</b></label
+        >
+      </fieldset>
+      <a class="library-link" href="library.html" target="_blank" rel="noopener">
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <ellipse cx="12" cy="5" rx="8" ry="3" />
+          <path d="M4 5v14a8 3 0 0016 0V5M4 12a8 3 0 0016 0" />
+        </svg>
+        Browse companies
+        <span aria-hidden="true">↗</span>
+      </a>
+      <div class="line">
+        <a href="plan.html" target="_blank">ChatGPT research ↗</a>
+        <span id="plan-state">Local only</span>
+      </div>
+      <p class="hint" id="hint">
+        Select a job to check its languages. Click either badge to see the evidence.
+        <a href="preview.html" target="_blank">Try sample jobs ↗</a>
+      </p>
+    </main>
+    <footer>
+      <div class="line">
+        <div>
+          <a id="source" target="_blank" rel="noopener noreferrer">IND work register ↗</a>
+          <div id="version">Loading local copy…</div>
+        </div>
+        <button id="refresh">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M21 11a9 9 0 1 0-2.4 7.1M21 4v7h-7" /></svg
+          >Check
+        </button>
+      </div>
+      <div id="update" role="status"></div>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "IND Job Filter",
+  "description": "See Dutch IND work register matches beside employers on LinkedIn Jobs. Match locally, inspect the evidence and filter loaded cards.",
+  "version": "0.7.0",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://ind.nl/*"
+  ],
+  "action": {
+    "default_title": "IND Job Filter",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/*",
+        "https://linkedin.com/*",
+        "https://nl.linkedin.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "optional_permissions": [
+    "nativeMessaging"
+  ],
+  "options_ui": {
+    "page": "plan.html",
+    "open_in_tab": true
+  }
+}

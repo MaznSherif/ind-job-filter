@@ -1,0 +1,261 @@
+:root {
+  color-scheme: light dark;
+  --base: light-dark(#fff, #182128);
+  --ink: light-dark(#192e3b, #ecf1f5);
+  --sub: light-dark(#576c7b, #bbc9d2);
+  --line: light-dark(#dbe4ea, #384852);
+  --accent: light-dark(#066a60, #8ce6d8);
+  --subtle: light-dark(#e7f5f1, #143d37);
+  --bg: light-dark(#f6f9fb, #1f2b33);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  width: 342px;
+  font:
+    14px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--base);
+}
+header,
+main,
+footer {
+  padding: 17px 18px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+}
+header span,
+#version,
+#update {
+  font-size: 12px;
+  color: var(--sub);
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -0.4px;
+}
+h2 {
+  font-size: 13px;
+  font-weight: 650;
+}
+input,
+button,
+label {
+  cursor: pointer;
+}
+input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #08776c;
+}
+button,
+a {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+button {
+  padding: 4px 0;
+  font-family: inherit;
+  background: transparent;
+  border: none;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+button:not(:disabled):hover,
+a:hover {
+  text-decoration: underline;
+}
+a {
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.switch {
+  margin-left: auto;
+  position: relative;
+  display: block;
+  width: 38px;
+  height: 23px;
+}
+.switch input {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  position: absolute;
+  z-index: 1;
+}
+.switch i {
+  display: block;
+  background: #8899a4;
+  border-radius: 20px;
+  padding: 3px;
+}
+.switch i:before {
+  content: '';
+  display: block;
+  width: 17px;
+  height: 17px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0e26383b;
+}
+.switch input:checked + i {
+  background: #08776c;
+}
+.switch input:checked + i:before {
+  transform: translateX(15px);
+}
+.switch input:focus-visible + i {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.info {
+  padding: 10px 12px;
+  background: var(--subtle);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 550;
+  border-radius: 9px;
+  margin-bottom: 12px;
+}
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+fieldset {
+  padding: 0;
+  border: none;
+  margin: 4px 0 10px;
+  min-width: 0;
+}
+fieldset label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 39px;
+}
+fieldset label + label {
+  border-top: 1px solid var(--line);
+}
+fieldset label:hover {
+  background: var(--bg);
+}
+fieldset span {
+  font-size: 13px;
+}
+em {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  font: 650 14px system-ui;
+}
+.listed {
+  background: light-dark(#10723e, #69e49a);
+  color: light-dark(#ffffff, #0b3620);
+}
+.related {
+  background: light-dark(#cdf5ea, #114f48);
+  color: light-dark(#006052, #a1fcdf);
+}
+.possible {
+  background: light-dark(#fff1d1, #563a14);
+  color: light-dark(#804b05, #ffdc99);
+}
+.none {
+  background: light-dark(#edf0f3, #3b4651);
+  color: light-dark(#495866, #e1e6ea);
+}
+b {
+  margin-left: auto;
+  color: var(--sub);
+  font: 550 13px system-ui;
+  font-variant-numeric: tabular-nums;
+}
+.hint {
+  font-size: 12px;
+  line-height: 1.52;
+  color: var(--sub);
+}
+footer {
+  padding-block: 13px 15px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+#version {
+  margin-top: 2px;
+}
+#refresh {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--base);
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+#update:not(:empty) {
+  margin-top: 8px;
+}
+#plan-state {
+  font-size: 12px;
+  color: var(--sub);
+}
+#hint {
+  margin-top: 6px;
+}
+header,
+main,
+footer {
+  padding-block: 12px;
+}
+fieldset label {
+  min-height: 34px;
+}
+fieldset {
+  margin-bottom: 12px;
+}
+.library-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--accent);
+  color: var(--base);
+  border-radius: 8px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.library-link span {
+  margin-left: auto;
+  font-size: 15px;
+}
+.library-link:hover {
+  filter: brightness(0.92);
+  text-decoration: none;
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Company library · IND Job Filter</title>
+    <link rel="stylesheet" href="library.css" />
+  </head>
+  <body>
+    <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="external" viewBox="0 0 24 24">
+        <path d="M14 4h6v6m0-6L10 14M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4" />
+      </symbol>
+      <symbol id="database" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" />
+      </symbol>
+      <symbol id="sliders" viewBox="0 0 24 24">
+        <path d="M3 7h3m6 0h9M3 17h9m6 0h3" />
+        <circle cx="9" cy="7" r="3" />
+        <circle cx="15" cy="17" r="3" />
+      </symbol>
+      <symbol id="reload" viewBox="0 0 24 24"><path d="M20 10a8.3 8.3 0 1 0-.8 6M20 4v6h-6" /></symbol>
+      <symbol id="glass" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
+      </symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+      <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></symbol>
+      <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+      <symbol id="branch" viewBox="0 0 24 24"><path d="M5 4v11h14m-5-5 5 5-5 5" /></symbol>
+      <symbol id="maybe" viewBox="0 0 24 24"><path d="M7 8a5 5 0 1 1 8 4q-3 1-3 4m0 4h.1" /></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="13" rx="2" />
+        <path d="M15 5V4q0-1-1-1H5q-2 0-2 2v10q0 1 2 1" />
+      </symbol>
+      <symbol id="building" viewBox="0 0 24 24">
+        <path
+          d="M2 21h20M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17m0-12h4q1 0 1 1v11M9 7h2m-2 4h2m-2 4h2"
+        />
+      </symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path d="m9 15 6-6m-8 2-2 2a4.3 4.3 0 0 0 6 6l2-2m-2-10 2-2a4.3 4.3 0 0 1 6 6l-2 2" />
+      </symbol>
+      <symbol id="calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M7 3v4m10-4v4M3 10h18" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="container">
+        <img src="icons/48.png" width="34" height="34" alt="" />
+        <strong>IND Job Filter</strong>
+        <span class="storage"
+          ><svg><use href="#database" /></svg><span id="storage">Local data</span></span
+        >
+        <a href="plan.html"
+          ><svg><use href="#sliders" /></svg>Settings</a
+        >
+      </div>
+    </header>
+    <main class="container">
+      <div class="title">
+        <h1>Company library</h1>
+        <div class="meta">
+          <svg><use href="#calendar" /></svg><span id="asof">IND work register</span>
+          <button id="refresh" title="Reload local data" aria-label="Reload local data">
+            <svg><use href="#reload" /></svg>
+          </button>
+        </div>
+      </div>
+      <p id="error" role="alert" hidden>
+        Couldn’t read the local library. Check the Mac helper and reload local data.
+      </p>
+      <p id="loading" role="status">Reading saved companies…</p>
+      <div id="workspace" hidden>
+        <nav aria-label="Company collections">
+          <button id="saved" aria-pressed="true">Saved employers <span id="saved-count"></span></button>
+          <button id="register" aria-pressed="false">
+            IND register <span id="register-count"></span>
+          </button>
+        </nav>
+        <div class="layout">
+          <section class="card list" aria-label="Companies">
+            <div class="tools">
+              <label
+                ><svg><use href="#glass" /></svg
+                ><input
+                  type="search"
+                  id="query"
+                  placeholder="Search company or KVK"
+                  aria-label="Search company or KVK"
+                  autocomplete="off"
+              /></label>
+              <select id="filter" aria-label="IND status"></select>
+              <select id="sort" aria-label="Sort companies">
+                <option value="az">Name A–Z</option>
+                <option value="za">Name Z–A</option>
+                <option id="newest" value="new">Newest first</option>
+                <option id="oldest" value="old">Oldest first</option>
+              </select>
+            </div>
+            <div class="grid heading" aria-hidden="true">
+              <span id="who">Employer</span><span>IND status</span><span id="when">Checked</span>
+            </div>
+            <div id="results"></div>
+            <div id="empty" hidden>
+              <strong id="empty-title"></strong>
+              <p id="empty-note"></p>
+              <button id="reset">Reset filters</button>
+            </div>
+            <footer>
+              <span id="count" role="status"></span>
+              <div id="paging">
+                <button id="prev" title="Previous page" aria-label="Previous page">
+                  <svg><use href="#left" /></svg>
+                </button>
+                <label
+                  >Page <input type="number" id="page" min="1" value="1" aria-label="Page number" />
+                  <span id="pages"></span
+                ></label>
+                <button id="next" title="Next page" aria-label="Next page">
+                  <svg><use href="#right" /></svg>
+                </button>
+              </div>
+            </footer>
+          </section>
+          <aside class="card" id="panel" aria-label="Company evidence">
+            <button id="back">
+              <svg><use href="#left" /></svg>Back to companies
+            </button>
+            <div id="details" tabindex="-1"></div>
+          </aside>
+        </div>
+      </div>
+      <p id="footnote">
+        Browsing is local and uses no ChatGPT checks. Registration doesn’t guarantee sponsorship for a
+        specific job.
+      </p>
+      <div role="status" id="notice"></div>
+    </main>
+    <script src="library.js"></script>
+  </body>
+</html>

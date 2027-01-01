@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>IND Job Filter · Sample jobs</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: #f2f4f6;
+        color: #172838;
+        font:
+          15px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Arial,
+          sans-serif;
+      }
+      body {
+        max-width: 650px;
+        margin: 28px auto;
+        padding: 0 16px;
+      }
+      header {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      header b {
+        font-size: 17px;
+        letter-spacing: -0.4px;
+      }
+      header span {
+        font-size: 12px;
+        color: #526879;
+        margin-left: auto;
+      }
+      p {
+        margin: 12px 0 18px;
+        color: #526879;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      ul {
+        border: 1px solid #d4dce1;
+        border-radius: 14px;
+        background: white;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      li {
+        display: flex;
+        gap: 14px;
+        padding: 18px 19px;
+        align-items: flex-start;
+      }
+      li + li {
+        border-top: 1px solid #e0e6ec;
+      }
+      .mark {
+        display: grid;
+        place-items: center;
+        flex: none;
+        height: 44px;
+        width: 44px;
+        font: 700 22px/1 Arial;
+        letter-spacing: -1px;
+        background: #143755;
+        color: #fff;
+        border-radius: 8px;
+        margin-top: 3px;
+      }
+      li:nth-child(2) .mark {
+        background: #23369e;
+        font-size: 12px;
+        letter-spacing: -0.3px;
+        border-radius: 50%;
+      }
+      li:nth-child(3) .mark {
+        background: #236d8a;
+      }
+      li:nth-child(4) .mark {
+        background: #4b5363;
+        font-size: 16px;
+      }
+      li:nth-child(5) .mark {
+        background: #826991;
+      }
+      h3 {
+        margin: 0 0 3px;
+        color: #0a66c2;
+        font-size: 17px;
+        font-weight: 650;
+        letter-spacing: -0.3px;
+        line-height: 1.3;
+      }
+      h4 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 400;
+      }
+      [data-job-description] {
+        display: block;
+        font-size: 13px;
+        color: #405465;
+        margin-top: 5px;
+      }
+      small {
+        display: block;
+        font-size: 13px;
+        color: #586978;
+        margin-top: 2px;
+      }
+      li a {
+        color: inherit;
+        text-decoration: none;
+      }
+      li > div {
+        min-width: 0;
+      }
+      @media (max-width: 480px) {
+        li {
+          padding: 15px 10px;
+          gap: 9px;
+        }
+        .mark {
+          width: 34px;
+          height: 34px;
+        }
+        .job-card-container__primary-description {
+          white-space: nowrap;
+          overflow: hidden;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="icons/48.png" width="34" height="34" alt="" /><b>IND Job Filter</b
+      ><span>Sample jobs</span>
+    </header>
+    <p>
+      These jobs are fictional. Select a badge to see the IND entry or the language evidence. The toolbar
+      popup filters employers.
+    </p>
+    <ul id="results">
+      <li data-occludable-job-id="111">
+        <div class="mark">O</div>
+        <div class="job-card-container" data-job-id="111">
+          <h3 class="job-card-list__title">Senior Software Engineer</h3>
+          <div class="artdeco-entity-lockup__subtitle"><span dir="ltr">Ofiniti</span></div>
+          <small>Rotterdam, Netherlands (Hybrid)</small>
+          <span data-job-description>English is our working language. Dutch is a plus.</span>
+        </div>
+      </li>
+      <li class="jobs-search-results__list-item">
+        <div class="mark">ASML</div>
+        <div class="job-card-container">
+          <h3>Software Engineer</h3>
+          <div class="job-card-container__primary-description">ASML Netherlands B.V.</div>
+          <small>Veldhoven, Netherlands (On-site)</small>
+          <span data-job-description>Je spreekt vloeiend Nederlands en Engels.</span>
+        </div>
+      </li>
+      <li>
+        <div class="mark">E</div>
+        <div class="base-card base-search-card job-search-card">
+          <h3 class="base-search-card__title">Backend Software Engineer</h3>
+          <h4 class="base-search-card__subtitle"><a href="#example">Eneco</a></h4>
+          <small>Rotterdam, Netherlands (Hybrid)</small>
+          <span data-job-description>You must be fluent in English.</span>
+        </div>
+      </li>
+      <li>
+        <div class="mark">M</div>
+        <div data-view-name="job-card">
+          <h3>Cloud Engineer</h3>
+          <div class="artdeco-entity-lockup__subtitle"><span dir="ltr">Macaw</span></div>
+          <small>Amsterdam, Netherlands (Hybrid)</small>
+          <span data-job-description>We build cloud infrastructure.</span>
+        </div>
+      </li>
+      <li>
+        <div class="mark">E</div>
+        <div componentkey="job-card-component-ref-555">
+          <h3>Platform Engineer</h3>
+          <div><a href="/company/example">Example Staffing XYZ</a></div>
+          <small>Utrecht, Netherlands (Hybrid)</small>
+        </div>
+      </li>
+    </ul>
+    <script src="content.js"></script>
+  </body>
+</html>

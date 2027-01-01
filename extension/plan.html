@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ChatGPT research · IND Job Filter</title>
+    <link rel="stylesheet" href="plan.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/48.png" width="36" height="36" alt="" /><strong>IND Job Filter</strong
+      ><span>LinkedIn Jobs</span>
+    </header>
+    <main>
+      <h1>ChatGPT research</h1>
+      <p>
+        Find a parent company, subsidiary or trading name when the local register can’t identify an
+        employer.
+      </p>
+      <section>
+        <div class="row">
+          <h2>Connection</h2>
+          <span id="status">Local only</span>
+        </div>
+        <p id="notice" role="status" aria-live="polite">Checking your connection…</p>
+        <label id="accounts" hidden
+          >Saved ChatGPT registration
+          <select id="profiles"></select>
+        </label>
+        <div class="actions">
+          <button id="connect" disabled>Continue with ChatGPT</button>
+          <button id="different" class="secondary" disabled>Use a different ChatGPT account</button>
+          <button id="retry" class="secondary" hidden>Retry connection</button>
+          <button id="disconnect" class="secondary" hidden>Sign out</button>
+          <a href="https://chatgpt.com/settings/usage" target="_blank" rel="noreferrer"
+            >Manage usage ↗</a
+          >
+        </div>
+        <p class="hint">
+          Switching accounts or workspaces? Choose <strong>Use a different ChatGPT account</strong> to
+          start a new registration. Choose the correct account on OpenAI’s page.
+        </p>
+      </section>
+      <section id="controls" hidden>
+        <div class="row">
+          <h2>Automatic checks</h2>
+          <label><input type="checkbox" id="enabled" /> Enabled</label>
+        </div>
+        <div class="options">
+          <label>Model<select id="models"></select></label>
+          <label
+            >New companies per day<select id="cap">
+              <option>1</option>
+              <option>5</option>
+              <option>10</option>
+              <option>25</option>
+              <option>100</option>
+            </select></label
+          >
+        </div>
+        <div class="row"><span id="count"></span><button id="save">Save settings</button></div>
+        <p class="hint" id="results" hidden></p>
+      </section>
+      <section>
+        <div class="row">
+          <h2>Local company library</h2>
+          <span id="database" class="tag">Checking storage…</span>
+        </div>
+        <p id="library" class="hint" aria-live="polite">Checking saved companies…</p>
+        <p>
+          Trading names stay on this device for 180 days, corporate links for 90 days and searches
+          without evidence for 30 days. Register updates recheck saved companies locally.
+        </p>
+        <p><a href="library.html" target="_blank" rel="noopener">Browse companies and evidence ↗</a></p>
+        <p class="hint" id="backup" hidden>
+          Clearing research affects the live library. The separate migration backup stays on your Mac.
+        </p>
+        <button id="clear" class="secondary">Clear research and pause</button>
+      </section>
+      <section>
+        <div class="row">
+          <h2>What gets shared</h2>
+          <span class="tag">Paid API off</span>
+        </div>
+        <p>
+          Connecting enables web research for unresolved employers in active LinkedIn Jobs tabs. Your
+          daily limit applies to new checks only. Each check can use multiple searches.
+        </p>
+        <p>
+          The helper sends the employer name and the Netherlands as context to OpenAI. It keeps your
+          LinkedIn credentials, profile, job descriptions and the IND register out of the request.
+        </p>
+        <p>
+          Research uses your ChatGPT plan. No API key or paid API fallback is available. To prevent
+          spending ChatGPT credits after your plan limit, leave app credit use off in
+          <a href="https://chatgpt.com/settings/usage" target="_blank" rel="noreferrer">Usage</a>.
+        </p>
+      </section>
+      <footer>IND register matching always works offline. Sign-in needs the local Mac helper.</footer>
+    </main>
+    <script src="plan.js"></script>
+  </body>
+</html>
