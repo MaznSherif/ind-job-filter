@@ -3,7 +3,7 @@
 A Chrome extension for people looking for work in the Netherlands. It adds two clickable badges to eligible LinkedIn job cards. One checks the employer against the Dutch IND work register. The other checks whether the vacancy asks for Dutch or accepts English alone.
 
 **Chrome 120+ · Manifest V3 · v0.7.0**  
-[Install](#install) · [Language labels](#language-labels) · [Employer matches](#employer-matches) · [Company library](#company-library) · [Privacy](SECURITY.md) · [Development](#development)
+[Install](#install) · [Language labels](#language-labels) · [Employer matches](#employer-matches) · [Company library](#company-library) · [Privacy](SECURITY.md) · [Development](#development) · [License](#license)
 
 ![Five fictional job listings showing independent employer and language badges](screenshots/example.png)
 
@@ -93,3 +93,11 @@ npm test
 | `screenshots/` | Examples generated from test data |
 
 Edit TypeScript in `src/` and rebuild before reloading Chrome. The settings-page script `extension/plan.js` is maintained directly. See [testing](TESTS.md), [data sources and support](GUIDE.md), [security](SECURITY.md) and [release notes](CHANGELOG.md).
+
+## License
+
+Copyright © 2027 Mazen Sherif.
+
+You may use, modify and redistribute IND Job Filter under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). The software comes without warranty.
+
+Third-party components retain their own licenses. See the notices for [jose](native/jose-LICENSE.md) and [Node.js](native/node-LICENSE). The IND register and location data remain subject to their publishers’ terms. See the [data sources](GUIDE.md).

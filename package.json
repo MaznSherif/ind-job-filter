@@ -2,6 +2,7 @@
   "name": "ind-job-filter",
   "version": "0.7.0",
   "private": true,
+  "license": "GPL-3.0-only",
   "engines": {
     "node": ">=22.14.0"
   },
